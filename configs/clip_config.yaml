@@ -1,0 +1,26 @@
+# CLIP Configuration
+model:
+  name: openai/clip-vit-base-patch32
+  vision_model: ViT-B/32
+  text_model: transformer
+  embed_dim: 512
+  
+inference:
+  batch_size: 64
+  device: cuda
+  fp16: true
+  
+preprocessing:
+  image_size: 224
+  mean: [0.48145466, 0.4578275, 0.40821073]
+  std: [0.26862954, 0.26130258, 0.27577711]
+  
+zero_shot:
+  templates:
+    - "a photo of a {}"
+    - "a picture of a {}"
+    - "an image of a {}"
+  
+search:
+  top_k: 10
+  similarity_metric: cosine
